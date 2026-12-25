@@ -6,8 +6,8 @@ PEMBARUAN 24-12-2026 (desain final thetamax 0,5)
 - Log: "2. Data mentah\uji9_th05_<LQR|LQG|LQGPI>_<step|gangguan|tangan>_runN.txt".
 - Hasil untuk slide: hasil\tahap6_<step|gangguan|tangan>_th05_* (dibuat olah_*_th05.py).
 - Gambar persamaan thetamax 0,5: "gambar persamaan\persamaan_*_th05.png" (persamaan_stengel_th05.drawio).
-- File desain pi/2 (folder "1. VI", Formula Node pi/2, log uji8_, ringkasan step pi/2) dipindah ke
-  "0. arsip (tidak dipresentasikan)". Uraian di bawah ini adalah catatan 21-12 (desain pi/2).
+- File desain pi/2 (folder "1. VI", Formula Node pi/2, log uji8_, ringkasan step pi/2) sudah dihapus
+  dari proyek (25-12-2026). Uraian di bawah ini adalah catatan 21-12 (desain pi/2).
 
 8. PERBAIKAN TRACKING LQR / LQG POSISI (21-12-2026)
 Koreksi dosen setelah presentasi: (1) tracking harus dirancang berbasis tracking (Stengel, Optimal Control

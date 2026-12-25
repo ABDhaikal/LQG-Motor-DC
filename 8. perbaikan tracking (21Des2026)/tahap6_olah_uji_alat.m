@@ -3,7 +3,7 @@
 % 6 skenario x beberapa run, lalu membandingkannya dengan simulasi tahap 4.
 %
 % Simpan log di folder "2. Data mentah" (di dalam folder ini) dengan nama:
-%     uji9_th05_<skema>_<jenis>_run<N>.txt   (desain thetamax 0,5; log uji8_ pi/2 ada di '0. arsip (tidak dipresentasikan)')
+%     uji9_th05_<skema>_<jenis>_run<N>.txt   (desain thetamax 0,5)
 %   skema : LQR | LQG | LQGPI          jenis : step | gangguan
 %   contoh: uji9_th05_LQGPI_gangguan_run2.txt
 %   CATATAN 24-12: simulasi tahap 4 di hasil/ masih desain pi/2, jadi kolom *_sim hanya pembanding kasar.

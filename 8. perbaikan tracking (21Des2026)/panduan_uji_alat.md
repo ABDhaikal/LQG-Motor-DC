@@ -1,4 +1,4 @@
-> **Pembaruan 24-12-2026:** desain yang dipakai sekarang θmax 0,5. VI ada di `1b. VI thetamax 0,5` (`*_th05.vi`, kanal Dev1), log bernama `uji9_th05_<skema>_<step|gangguan|tangan>_run<N>.txt`. Folder `1. VI` dan log `uji8_` (desain π/2) sudah dipindah ke `0. arsip (tidak dipresentasikan)`. Uji tangan: setpoint 90°, putar piringan ±30°, tahan 2 s, lepas, 1 run per skema.
+> **Pembaruan 24-12-2026:** desain yang dipakai sekarang θmax 0,5. VI ada di `1b. VI thetamax 0,5` (`*_th05.vi`, kanal Dev1), log bernama `uji9_th05_<skema>_<step|gangguan|tangan>_run<N>.txt`. Folder `1. VI` dan log `uji8_` (desain π/2) sudah dihapus dari proyek (25-12-2026), jadi bagian A di bawah hanya catatan lama. Uji tangan: setpoint 90°, putar piringan ±30°, tahan 2 s, lepas, 1 run per skema.
 
 # Panduan uji alat: perbaikan tracking (Stengel), kendali posisi
 
