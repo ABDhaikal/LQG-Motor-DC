@@ -1,0 +1,87 @@
+Model tahap 3: A = [0 1;0 -8.7021], B = [0;286.21]
+Gain LQR tahap 4: K = [20 0.35777], Ts = 0.005 s
+Diskret ZOH: Ad = [1 0.00489278;0 0.957423], Bd = [0.00352634;1.40038]
+Keteramatan [C; C*Ad]: rank = 2 (encoder saja: rank 2)
+
+Rn encoder (kuantisasi, N = 1440): 1.587e-06 rad^2 (std 0.0013 rad = 0.072 derajat)
+Rn tacho (Uji 1, 9 file, rotor ditahan): 0.7055 (rad/s)^2 (std 0.840 rad/s), offset rata-rata -0.618 rad/s
+Rasio sudut encoder (N = 1440) / integral omega tacho per file PRBS: [1.128 1.112 1.123 1.109 1.123 1.125]
+kappa (file estimasi) = 1.1277 -> N efektif = 1624 pulsa/putaran
+PERHATIAN: encoder dan tacho tidak konsisten 12.8 %. Encoder dibagi kappa agar cocok dengan model.
+Noise encoder efektif dari data PRBS: 3.650e-03 rad^2 (std 0.0604 rad = 3.46 derajat), 2301x varians kuantisasi
+   -> setara noise kecepatan dari encoder ~17.1 rad/s: jitter waktu loop, bukan resolusi encoder.
+   Galat jitter sebanding omega (std jitter waktu setara 0.50 ms pada omega rms 120 rad/s),
+   jadi di sekitar setpoint (omega ~ 0) tinggal kuantisasi.
+   Desain Kalman memakai Rn encoder = kuantisasi; Rn data dipakai untuk uji offline (validasi silang, NIS).
+
+Residu model PRBS estimasi: var(d) = 10.0785 V^2, kontribusi noise tacho 0.6895 V^2
+Qn awal = 9.3890 V^2 (std gangguan input 3.064 V)
+Kalman (Qn awal): kutub estimator diskret [-0.02558 -0.1932] -> kontinu [-733.2+628.3i -328.8+628.3i] rad/s
+   kutub LQR [-55.55+51.37i -55.55-51.37i] rad/s -> estimator 5.9x lebih cepat dari LQR (aturan praktis 2-5x)
+Penalaan Qn = alfa * Qn_awal (data PRBS validasi):
+      alfa        Qn_V2      fit_omega_encoder_saja_rata    fit_omega_min    NIS_rata_2sensor    rms_theta_rad    rasio_kutub_est_per_LQR
+    _________    ________    ___________________________    _____________    ________________    _____________    _______________________
+
+        0.001    0.009389               79.535                  77.272            29.279             0.11822              1.8918         
+    0.0017783    0.016696               79.403                  77.233            27.768             0.10742              2.1845         
+    0.0031623    0.029691               79.202                  77.124            26.188            0.098275              2.5227         
+    0.0056234    0.052798               78.926                  76.934            24.515             0.09033               2.913         
+         0.01     0.09389               78.569                  76.655            22.754            0.083261              3.3631         
+     0.017783     0.16696               78.122                  76.276            20.919            0.076847              3.8809         
+     0.031623     0.29691               77.569                  75.782            19.028            0.070929              4.4738         
+     0.056234     0.52798               76.884                  75.155            17.121            0.065383              5.1473         
+          0.1      0.9389               76.025                  74.358            15.284            0.060111              5.9025         
+      0.17783      1.6696               74.941                   73.34            13.644             0.05504              6.7343         
+      0.31623      2.9691               73.568                  72.029             12.32            0.050124              7.6311         
+      0.56234      5.2798               71.839                  70.348            11.354            0.045337               7.286         
+            1       9.389               69.681                  68.216            10.707            0.040676              5.9186         
+       1.7783      16.696               67.017                  65.554            10.302            0.036153              5.4653         
+       3.1623      29.691               63.754                  62.277            10.059             0.03179              5.2462         
+       5.6234      52.798               59.771                  58.273            9.9163            0.027617               5.131         
+           10       93.89                54.91                   53.39            9.8345            0.023669              5.0683         
+       17.783      166.96                48.97                  47.428            9.7879            0.019979              5.0337         
+       31.623      296.91               41.709                  40.146            9.7616            0.016581              5.0145         
+       56.234      527.98               32.849                  31.271            9.7467            0.013505              5.0037         
+          100       938.9               22.094                  20.508            9.7383            0.010776              4.9976         
+       177.83      1669.6               9.1381                  7.5547            9.7336           0.0084125              4.9942         
+       316.23      2969.1              -6.3238                 -7.8915             9.731           0.0064208              4.9923         
+       562.34      5279.8              -24.601                 -26.135            9.7296           0.0047913              4.9913         
+         1000        9389              -46.019                 -47.508             9.729           0.0034985              4.9907         
+
+Optimum data murni (Rn data): alfa = 0.001 (fit 79.5 %), estimator hanya 0.27x kecepatan LQR -> terlalu lambat untuk LQG.
+Dipilih alfa = 0.00178 -> Qn = 0.0167 V^2 (std 0.129 V): estimator 2.18x LQR, fit omega (encoder saja) 79.4 %
+NIS rata-rata (2 sensor) = 27.77 (ideal 2; >2 berarti galat model masih lebih besar dari noise)
+
+Kalman terpilih: kutub estimator diskret [0.4485+0.3098i 0.4485-0.3098i] -> kontinu [-121.4+120.9i -121.4-120.9i] rad/s
+   kutub LQR [-55.55+51.37i -55.55-51.37i] rad/s -> estimator 2.2x lebih cepat dari LQR (aturan praktis 2-5x)
+Gain Kalman bentuk current M =
+    0.6602    0.0002
+   71.4726    0.0528
+
+Std galat estimasi tunak: theta 0.0010 rad, omega 0.193 rad/s
+
+file PRBS (N1440)                                    fitW_enc    fitW_2s    std(w-wh)          NIS
+uji5_prbs_2026-12-16_run1_seed1_estimasi                80.0%      64.5%        7.870        80.00
+uji5_prbs_2026-12-16_run2_seed77_validasi               78.7%      64.4%        7.897        82.93
+uji5_prbs_2026-12-16_run3_seed150_validasi              80.0%      65.4%        7.752        79.44
+uji5_prbs_2026-12-16_run4_seed333_validasi              77.2%      63.2%        7.970        86.39
+uji5_prbs_2026-12-16_run5_seed205_validasi              80.4%      64.8%        8.036        84.43
+uji5_prbs_2026-12-16_run6_seed444_validasi              80.8%      65.0%        7.973        81.43
+skenario (step 90 derajat)                               OS%      tr      ts       ess    umax stdV_akhir    rms_eTh
+LQR, state sejati (tahap 4)                             1.29   0.031   0.050   -0.0026   10.00     0.000          -
+Umpan balik langsung (tanpa filter), encoder ideal      1.47   0.031   0.050   -0.0036   10.00     0.290     0.0163
+LQG, encoder berarah ideal (kuadratur)                  1.21   0.032   0.051   -0.0154   10.00     0.017     0.0155
+LQG, encoder jalur A, arah dari omega estimasi          5.80   0.030     NaN   -0.0910   10.00     0.017     0.0845
+LQG, encoder jalur A, arah dari tacho                   5.80   0.030     NaN   -0.0910   10.00     0.017     0.0772
+Tanpa filter, encoder jalur A, arah dari tacho         10.31   0.030     NaN   -0.1400   10.00     0.277     0.1009
+
+Persamaan estimator untuk LabVIEW (tiap Ts = 0.005 s):
+  ukur     : th_enc = pulsa*2*pi/1440/1.1277 (encoder diskalakan ke tacho), w_tach = tacho - offset diam
+  prediksi : th_p = 1.000000*th + 0.004893*w + 0.003526*u_prev
+             w_p  = 0.957423*w + 1.400383*u_prev
+  koreksi  : th = th_p + 0.660226*(th_enc - th_p) + 0.000161*(w_tach - w_p)
+             w  = w_p  + 71.472649*(th_enc - th_p) + 0.052755*(w_tach - w_p)
+  kendali  : V = -(20.0000*(th - r) + 0.3578*w), saturasi +/-10 V
+  u_prev   = V - 0.473*sign(w)*(|w| > 5)   (kompensasi Coulomb di model estimator)
+
+Hasil tersimpan di folder: C:\Users\sutdon\Documents\kendali optimal dan kokoh\tugas 2\5. penyusunan Kalman filter\hasil

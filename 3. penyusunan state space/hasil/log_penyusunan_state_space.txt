@@ -1,0 +1,42 @@
+System Identification Toolbox tersedia: 0
+
+Uji 1: R = 8.671 ohm (std 0.820, median 8.926, 9 run)
+Uji 2: Ke = Kt = 0.02974 V.s/rad (std 0.00003, 3 run)
+Uji 3: b = 2.293e-06 N.m.s/rad, Tc = 1.621e-03 N.m (offset tegangan Tc*R/Kt = 0.473 V)
+Uji 4: tau = 0.1111 s (std 0.0091, 62 step)  ->  J awal = 1.1584e-05 kg.m^2
+
+Grey-box (fminsearch + lsim (setara greyest, output-error)): J = 1.1981e-05 kg.m^2 (J awal 1.1584e-05)
+
+Model state space x = [theta; omega], u = Vm efektif:
+A =
+         0    1.0000
+         0   -8.7021
+
+B =
+         0
+  286.2139
+
+C (y = omega) =
+     0     1
+
+D =
+     0
+
+Konstanta waktu 1/|A(2,2)| = 0.1149 s, gain DC omega/u = 32.890 rad/s/V
+
+Validasi step Uji 4 (fit % NRMSE, output omega):
+  uji4_step_2026-12-16_run1          96.5 %
+  uji4_step_2026-12-16_run2          90.0 %
+  uji4_step_2026-12-16_run3          96.4 %
+  U4_validasi                        90.6 %
+
+Validasi PRBS (fit % NRMSE, output omega):
+file                                                 grey-box ARX orde-2 (kuadrat terkecil)
+uji5_prbs_2026-12-16_run1_seed1_estimasi                79.9%        83.2%
+uji5_prbs_2026-12-16_run2_seed77_validasi               80.1%        83.0%
+uji5_prbs_2026-12-16_run3_seed150_validasi              76.4%        83.0%
+uji5_prbs_2026-12-16_run4_seed333_validasi              78.6%        82.1%
+uji5_prbs_2026-12-16_run5_seed205_validasi              79.3%        82.6%
+uji5_prbs_2026-12-16_run6_seed444_validasi              78.9%        82.3%
+
+Hasil tersimpan di folder: C:\Users\sutdon\Documents\kendali optimal dan kokoh\tugas 2\3. penyusunan state space\hasil

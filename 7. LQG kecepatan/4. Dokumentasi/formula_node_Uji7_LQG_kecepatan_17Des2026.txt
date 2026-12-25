@@ -1,0 +1,45 @@
+Isi Formula Node Uji7_LQG_kecepatan.vi setelah diperbarui 17-12-2026 (model tahap 3 baru, desain ulang tahap 7).
+Disalin dari VI setelah disimpan. Baris yang berubah: wp, stn[0], Vs.
+
+float64 Vs, r, wtr, dc, ar, wp, e, ue;
+float64 stn[9];
+float64 row[9];
+int32 k;
+for (k = 0; k < 9; k++) stn[k] = 0;
+if (it > 0) for (k = 0; k < 9; k++) stn[k] = st[k];
+if (it == 0) stn[6] = ts;
+t = ts - stn[6];
+r = Vm;
+i = v[0];
+wtr = v[1]*Kt*2*pi/60;
+if (it < 200) stn[5] = stn[5] + wtr/200;
+wt = wtr - stn[5];
+dc = th - stn[4]; stn[4] = th;
+if (it < 200) dc = 0;
+ar = stn[7];
+if (ar == 0) ar = 1;
+if (wt > 1) ar = 1;
+if (wt < -1) ar = -1;
+stn[7] = ar;
+stn[3] = stn[3] + ar*dc*2*pi/1440/1.1277;
+wp = 0.957423*stn[0] + 1.400383*stn[2];
+stn[0] = wp + 0.335267*(wt - wp);
+e = stn[0] - r;
+Vs = -(0.24503*e + 5.0*stn[1]);
+if (Vs <= Vmax && Vs >= -Vmax) stn[1] = stn[1] + e*0.005;
+if (Vs > Vmax && e > 0) stn[1] = stn[1] + e*0.005;
+if (Vs < -Vmax && e < 0) stn[1] = stn[1] + e*0.005;
+if (Vs > Vmax) Vs = Vmax;
+if (Vs < -Vmax) Vs = -Vmax;
+if (it < 200) { Vs = 0; stn[0] = 0; stn[1] = 0; stn[3] = 0; }
+if (abs(wt) > 300 || abs(stn[1]) > 4) stn[8] = 1;
+if (stn[8] > 0.5) Vs = 0;
+ue = Vs;
+if (stn[0] > 5) ue = Vs - 0.473;
+if (stn[0] < -5) ue = Vs + 0.473;
+stn[2] = ue;
+ao = Vs/G;
+Vo = Vs;
+pos = stn[3];
+row[0] = t; row[1] = r; row[2] = Vo; row[3] = i; row[4] = wt;
+row[5] = stn[3]; row[6] = stn[0]; row[7] = stn[1]; row[8] = it*dt/1000;

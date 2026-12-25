@@ -1,0 +1,5 @@
+percobaan,jumlah_pulsa,jumlah_putaran,N_pulsa_per_putaran
+run1,14742,10,1474.2
+
+catatan,1 percobaan; perkiraan dari perbandingan encoder vs tacho (Uji 2) ~1560; perlu 2 percobaan lagi
+keputusan,N dipakai = 1440 (16-12-2026); hasil tangan 1474.2 dianggap kurang tepat

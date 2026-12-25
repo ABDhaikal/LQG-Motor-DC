@@ -1,0 +1,50 @@
+Formula Node Uji6_LQG (thetaMax 0,5 rad), 24-12-2026. Tempel mulai baris float64 di bawah garis.
+-----
+float64 Vs, r, wtr, dc, ar, thp, wp, e1, e2, ue, Vt;
+float64 stn[9];
+float64 row[9];
+int32 k;
+for (k = 0; k < 9; k++) stn[k] = 0;
+if (it > 0) for (k = 0; k < 9; k++) stn[k] = st[k];
+if (it == 0) stn[6] = ts;
+t = ts - stn[6];
+r = Vm*pi/180;
+i = v[0];
+wtr = v[1]*Kt*2*pi/60;
+if (it < 200) stn[5] = stn[5] + wtr/200;
+wt = wtr - stn[5];
+dc = th - stn[4]; stn[4] = th;
+if (it < 200) dc = 0;
+ar = stn[7];
+if (ar == 0) ar = 1;
+if (wt > 1) ar = 1;
+if (wt < -1) ar = -1;
+stn[7] = ar;
+stn[3] = stn[3] + ar*dc*2*pi/1440/1.1277;
+thp = stn[0] + 0.004893*stn[1] + 0.003526*stn[2];
+wp = 0.957423*stn[1] + 1.400383*stn[2];
+e1 = stn[3] - thp; e2 = wt - wp;
+// gain Kalman baru (Qn = 0,0149 V^2, kutub estimator 2,1x kutub LQR diskret, thetaMax 0,5 rad)
+stn[0] = thp + 0.651084*e1 + 0.000155*e2;
+stn[1] = wp + 68.735087*e1 + 0.048894*e2;
+// tracking Stengel: V = CF*r - CB*xhat
+Vs = 15.496600*r - (15.496600*stn[0] + 0.311700*stn[1]);
+if (Vs > Vmax) Vs = Vmax;
+if (Vs < -Vmax) Vs = -Vmax;
+if (it < 200) { Vs = 0; stn[0] = 0; stn[1] = 0; stn[3] = 0; }
+if (abs(stn[3] - r) > 6.3 || abs(wt) > 150) stn[8] = 1;
+if (stn[8] > 0.5) Vs = 0;
+ue = Vs;
+if (stn[1] > 5) ue = Vs - 0.473;
+if (stn[1] < -5) ue = Vs + 0.473;
+stn[2] = ue;
+// GANGGUAN (opsional)
+Vt = Vs;
+if (it >= 200 && stn[8] < 0.5) Vt = Vs + Vg;
+if (Vt > Vmax) Vt = Vmax;
+if (Vt < -Vmax) Vt = -Vmax;
+ao = Vt/G;
+Vo = Vs;
+pos = stn[3];
+row[0] = t; row[1] = r; row[2] = Vo; row[3] = i; row[4] = wt;
+row[5] = stn[3]; row[6] = stn[0]; row[7] = stn[1]; row[8] = Vt - Vs;   // kolom 9 log = gangguan yang benar-benar diberikan (V)

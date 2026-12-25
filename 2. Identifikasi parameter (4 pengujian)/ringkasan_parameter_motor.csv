@@ -1,0 +1,14 @@
+parameter,simbol,nilai,ketidakpastian,satuan,sumber
+Resistansi jangkar,R,8.67,0.82 (std 9 run; median 8.93),ohm,Pengujian 1 (rotor ditahan)
+Konstanta GGL balik,Ke,0.02974,0.00003 (std 3 run),V.s/rad,Pengujian 2 (fit Vm - R*i vs omega)
+Konstanta torsi,Kt,0.02974,= Ke (satuan SI),N.m/A,Pengujian 2
+Gesekan viskos,b,2.30e-06,,N.m.s/rad,Pengujian 3 (dari data steady-state Uji 2)
+Gesekan Coulomb,Tc,1.62e-03,,N.m,Pengujian 3 (dari data steady-state Uji 2)
+Konstanta waktu mekanik,tau,0.1111,0.0091 (std 62 step),s,Pengujian 4 uji cepat 15 Des (run1-run3 dan U4_validasi = validasi)
+Inersia total,J,1.158e-05,~0.095e-05,kg.m^2,Pengujian 4: J = tau*(b + Kt*Ke/R); grey-box tahap 3 = 1.198e-05
+Induktansi,L,diabaikan,,H,-
+Gain amplifier,Ka,2.3,,V/V,manual QNET
+Kalibrasi tacho,-,2987,,RPM/V,manual QNET
+Resolusi encoder (jalur A),N,1440,(tangan 1474; tacho ~1560),pulsa/putaran,Kalibrasi 0 (diputuskan 1440)
+
+catatan,R = 8.67 dipakai untuk semua perhitungan; dengan R median 8.93: Ke = 0.02964 dan J = 1.119e-05 (sensitivitas kecil)

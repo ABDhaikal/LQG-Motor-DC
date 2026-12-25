@@ -1,0 +1,4 @@
+skema,setpoint_deg,jumlah_gangguan,simpangan_abs_deg,pulih_5deg_s,pulih_1deg_s,galat_sisa_abs_deg,Vm_diam_abs_V,std_Vm_diam_V
+LQG tanpa integrator (19-12),"30, 90, 0",6,67.1-98.2 (rata 77.1),0.04-0.07,0.07-0.09,0.2-5.8 (rata 2.6),0.02-1.20,0.002-0.002
+LQG + integrator (19-12),"0, 30, 90, 0",8,61.5-79.2 (rata 69.7),0.06-3.39,0.07-6.75,0.0-0.5 (rata 0.2),0.01-1.40,0.002-0.008
+LQR tanpa Kalman (19-12),"30, 90, 0",12,56.9-87.3 (rata 74.3),0.03-0.10,0.08-0.15,0.0-2.1 (rata 0.9),0.01-0.84,0.030-2.480

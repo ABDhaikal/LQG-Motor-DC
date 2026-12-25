@@ -1,0 +1,7 @@
+run,peran,seed,file,n_sampel,t_akhir_s,frac_bit_tinggi,omega_min_rad_s,omega_max_rad_s,fit_model_fisik_NRMSE_%
+run1,estimasi,1,uji5_prbs_2026-12-16_run1_seed1_estimasi.txt,6292,31.45,0.505,56.4,174.4,77.3
+run2,validasi,77,uji5_prbs_2026-12-16_run2_seed77_validasi.txt,5486,27.43,0.507,55.1,175.5,78.0
+run3,validasi,150,uji5_prbs_2026-12-16_run3_seed150_validasi.txt,5506,27.52,0.507,53.9,176.7,77.2
+run4,validasi,333,uji5_prbs_2026-12-16_run4_seed333_validasi.txt,5500,27.50,0.507,58.6,177.0,76.5
+run5,validasi,205,uji5_prbs_2026-12-16_run5_seed205_validasi.txt,5499,27.49,0.496,55.9,175.6,77.2
+run6,validasi,444,uji5_prbs_2026-12-16_run6_seed444_validasi.txt,5485,27.42,0.493,53.7,176.6,77.1

@@ -1,0 +1,19 @@
+# Referensi dan buku (hak cipta, tidak diunggah)
+/reference/
+/pdf-stengel*.pdf
+
+# Desain pi/2 yang ditinggalkan, hanya disimpan lokal
+/8. perbaikan tracking (21Des2026)/0. arsip (tidak dipresentasikan)/
+
+# Cadangan dan file sementara
+*cadangan_sebelum*
+.$*
+*.dtmp
+*.bkp
+~$*
+*.asv
+*.m~
+*.autosave
+__pycache__/
+Thumbs.db
+desktop.ini

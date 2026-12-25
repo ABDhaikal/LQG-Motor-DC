@@ -1,0 +1,3 @@
+skema,jumlah_gangguan,setpoint,simpangan_abs_deg,pulih_1deg_s,galat_sisa_abs_deg,Vm_diam_abs_V,std_Vm_diam_V
+"LQG tanpa integrator (Uji6 run2, 18-12)",5,"90",21-88,0.03-0.12,2.6-7.3 (rata 5.4),0.53-1.52,"~0,003 (run1)"
+"LQR tanpa Kalman (Uji6B run2, 19-12)",12,"30, 90, 0",57-87,0.08-0.15,0.0-2.1 (rata 0.9),0.01-0.84,"0.030-2.480"

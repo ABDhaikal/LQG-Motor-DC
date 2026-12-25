@@ -1,0 +1,7 @@
+skema;arah putaran;galat sebelum (deg);simpangan maks (deg);lama ditahan (s);|Vm| maks saat ditahan (V);galat akhir (deg);pulih ke pita 1 deg (s setelah lepas)
+LQR;turun (-);-3.32;56.8;2.00;10.00;-2.69;
+LQR;naik (+);-2.69;45.2;1.37;10.00;0.86;0.05
+LQG;turun (-);6.19;49.4;1.50;8.95;-0.69;0.03
+LQG;naik (+);-0.69;43.0;2.26;7.60;1.09;
+LQGPI;turun (-);0.46;40.3;1.60;8.55;0.00;1.16
+LQGPI;naik (+);0.00;40.3;1.28;8.62;0.00;0.60

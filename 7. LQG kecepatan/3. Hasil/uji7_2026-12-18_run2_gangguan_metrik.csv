@@ -1,0 +1,7 @@
+gangguan,t_mulai_s,lama_di_bawah_80persen_s,lama_motor_berhenti_s,omega_min_rad_s,Vm_maks_V,arus_maks_A,omega_estimasi_rata_saat_motor_berhenti,omega_puncak_setelah_lepas,lonjakan_persen,t_kembali_90persen_setelah_lepas_s,t_tunak_10persen_setelah_lepas_s,z_min_rad
+G1,14.417,0.128,0.0,35.8,6.44,0.767,nan,59.0,17.9,0.033,0.092,-1.02
+G2,16.644,0.634,0.314,-0.1,10.0,1.505,24.7,65.5,30.9,0.159,0.11,-1.56
+G3,21.628,0.907,0.819,-1.7,10.0,1.234,23.3,62.8,25.6,0.037,0.08,-1.14
+G4,28.72,0.655,0.569,-0.0,10.0,1.223,24.4,64.4,28.8,0.039,0.081,-1.16
+
+tunak tanpa gangguan,galat rata-rata rad/s,-0.224,std tacho,3.55,std estimasi,1.41,std Vm,0.337,Vm rata,1.91

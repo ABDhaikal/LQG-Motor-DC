@@ -1,0 +1,8 @@
+Vstep_V,omega_ss_rad_s,tau_s,delay_s,J_kgm2
+3,85.454,0.10943,0.23779,1.1361e-05
+5,150.18,0.10242,0.0027719,1.0633e-05
+7,214.28,0.10825,0.0034448,1.1239e-05
+
+rata-rata tau_s,0.1067
+rata-rata J_kgm2,1.1078e-05
+asumsi,Kt=Ke=0.02972; R=8.7 ohm (manual); b=2.296e-06; Tc=0.001619; L diabaikan; sampling 5 ms

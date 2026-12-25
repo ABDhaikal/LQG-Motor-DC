@@ -1,0 +1,19 @@
+Vstat_V,skema,gangguan,OS_maks_persen,pulih_pita1deg_maks_s,galat_akhir_maks_deg,std_Vm_diam_maks_V,simpangan_maks_deg,cadangan
+0.47,LQR,tanpa,0,NaN,5.5,0.179255,NaN,NaN
+0.47,LQG,tanpa,0,NaN,6,0.00414798,NaN,NaN
+0.47,LQG + integrator,tanpa,8.75,1.64,5.08889e-14,0.00437693,NaN,NaN
+0.47,LQR lama (kontinu),tanpa,8.33333,3.485,1.5,0.342899,NaN,NaN
+0.47,LQG lama,tanpa,1.38889,0.05,1.25,0.0209302,NaN,NaN
+0.47,LQG + integrator lama,tanpa,4.44444,3.475,0.5,0.027104,NaN,NaN
+0.47,LQR,dengan,NaN,NaN,5.75,0.16522,27.75,NaN
+0.47,LQG,dengan,NaN,NaN,5.5,0.00405466,42.5,NaN
+0.47,LQG + integrator,dengan,NaN,1.345,0.25,0.00788565,45.25,NaN
+1.00,LQR,tanpa,0,NaN,5.25,0.172351,NaN,NaN
+1.00,LQG,tanpa,0,NaN,6,0.00414798,NaN,NaN
+1.00,LQG + integrator,tanpa,12.5,NaN,4.5,0.121532,NaN,NaN
+1.00,LQR lama (kontinu),tanpa,3.33333,3.735,0.75,0.338056,NaN,NaN
+1.00,LQG lama,tanpa,1.38889,0.05,1.25,0.0209302,NaN,NaN
+1.00,LQG + integrator lama,tanpa,4.16667,0.05,1,0.038189,NaN,NaN
+1.00,LQR,dengan,NaN,NaN,4.75,0.169332,27.75,NaN
+1.00,LQG,dengan,NaN,NaN,5.5,0.00405466,42.5,NaN
+1.00,LQG + integrator,dengan,NaN,NaN,5.25,0.142327,52,NaN
